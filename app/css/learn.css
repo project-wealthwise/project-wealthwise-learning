@@ -1,0 +1,54 @@
+.learn-page {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    height: calc(100vh - 60px);
+}
+
+.subjects-sidebar {
+    width: 250px;
+    background-color: color-mix(in srgb, var(--background-gray), transparent 40%);
+    padding: 20px;
+    height: 100%;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.subjects-sidebar div { 
+    width: 100%;
+}
+
+.enroll-subject-button {
+    width: 100%;
+}
+
+.subject-item {
+    padding: 10px;
+    border: 1px solid var(--foreground);
+    border-radius: 5px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.subject-item:hover {
+    background-color: color-mix(in srgb, var(--medium-blue), transparent 90%);
+}
+
+.subject-selection-modal-title {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.subject-selection-modal-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.subject-item-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+}

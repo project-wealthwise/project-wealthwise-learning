@@ -1,6 +1,14 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { collection, doc, getDoc as firebaseGetDoc, getDocs, getFirestore, setDoc as firebaseSetDoc, updateDoc as firebaseUpdateDoc } from 'firebase/firestore';
+import { 
+    collection, 
+    doc, 
+    getDoc as firebaseGetDoc, 
+    getDocs as firebaseGetDocs, 
+    getFirestore, 
+    setDoc as firebaseSetDoc, 
+    updateDoc as firebaseUpdateDoc 
+} from 'firebase/firestore';
 import { v4 as uuidv4 } from 'uuid';
 
 const firebaseConfig = {
@@ -45,7 +53,7 @@ export class DBManager {
     }
 
     async #getCollection(path: DBPath): Promise<Collection> {
-        const _docs = await getDocs(collection(db, ...path));
+        const _docs = await firebaseGetDocs(collection(db, ...path));
         const docs: Document[] = [];
         _docs.forEach((d) => {
             docs.push({
@@ -203,6 +211,8 @@ export class DBManager {
         const cached = this.#getCachedCollection(path);
         if (cached)
             return {...cached};
+
+        console.log('db fetch');
         const fetched = await this.#getCollection(path);
         this.#setCachedCollection(path, fetched);
         return fetched;
