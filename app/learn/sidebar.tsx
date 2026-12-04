@@ -2,14 +2,15 @@
 import { Modal } from "@/components/modal";
 import { getSubject, Subject } from "@/lib/curriculum"
 import { dbManager } from "@/lib/firebase";
-import { openModal } from "@/lib/modal";
+import { closeModal, openModal } from "@/lib/modal";
 import { User } from "@/lib/user"
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function SubjectsSidebar({ user }: { user: User }) {
     const [enrolled, setEnrolled] = useState<Subject[]>([]);
     const [subjects, setSubjects] = useState<Subject[]>([]);
-    const subjectsFetchStarted = useRef(false);
+    const router = useRouter();
 
     useEffect(() => {
         const fetchEnrolled = async () => {
@@ -34,7 +35,9 @@ export default function SubjectsSidebar({ user }: { user: User }) {
         <>
             <div className='subjects-sidebar'>
                 {enrolled.map((subject) => subject && (
-                    <div key={subject?.id} className='subject-item'>
+                    <div key={subject?.id} className='subject-item' onClick={() => {
+                        router.replace(`/learn/${subject?.id}`)
+                    }}>
                         <h2>{subject?.name}</h2>
                     </div>
                 ))}
@@ -46,7 +49,13 @@ export default function SubjectsSidebar({ user }: { user: User }) {
                 <h2 className='font-medium subject-selection-modal-title'>Enroll in a Subject</h2>
                 <div className='subject-selection-modal-container'>
                 {subjects.map(subject => subject && (
-                    <div key={subject.id} className='subject-item'>
+                    <div key={subject.id} className='subject-item' onClick={async () => {
+                        await dbManager.updateDoc(['users', user.uid], {
+                            enrolled: [...(user.enrolled || []), subject.id]
+                        });
+                        setEnrolled([...enrolled, subject]);
+                        closeModal();
+                    }}>
                         <h2 className='subject-item-name'>{subject.name}</h2>
                         <p className='subject-item-desc'>{subject.description}</p>
                     </div>
