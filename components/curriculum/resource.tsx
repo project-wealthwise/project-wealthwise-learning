@@ -16,8 +16,8 @@ export default function CurriculumResource({
     resource
 }: ResourceProps) {
     const [resourceType, setResourceType] = useState(String(resource.type ?? 'video'));
-    const ResourceEle = (resourceElements as Record<string, ({ resource }: ResourceProps) => JSX.Element>)
-        [resourceType] ?? 'div';
+    const _resourceEles = (resourceElements as Record<string, ({ resource }: ResourceProps) => JSX.Element>);
+    const ResourceEle = _resourceEles[resourceType] ?? 'div';
     const _modalId = `${resource.id}-resource-modal`;
     const viewModalId = `view-${_modalId}`;
     const editModalId = `edit-${_modalId}`;

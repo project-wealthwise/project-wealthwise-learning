@@ -1,4 +1,6 @@
-export default function LearnLesson({ subjectId, lesson }: { subjectId: string, lesson: any }) {
+import { Lesson } from "@/lib/curriculum";
+
+export default function LearnLesson({ subjectId, lesson }: { subjectId: string, lesson: Lesson }) {
     return (
         <>
             <h2 className="learn-lesson-title font-medium">{lesson.name}</h2>
@@ -9,5 +11,5 @@ export default function LearnLesson({ subjectId, lesson }: { subjectId: string, 
                 <button className="pww-button button-small button-green go-lesson">Go to Lesson</button>
             </a>
         </>
-    )
+    );
 }

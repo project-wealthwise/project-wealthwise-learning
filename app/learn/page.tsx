@@ -4,8 +4,7 @@ import SubjectsSidebar from './sidebar';
 import { useEffect, useState } from 'react';
 import { getUser, User } from '@/lib/user';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth, dbManager } from '@/lib/firebase';
-import { DocumentData } from 'firebase/firestore';
+import { auth } from '@/lib/firebase';
 
 export default function LearnPage() {
     const [user, setUser] = useState<User | null>(null);

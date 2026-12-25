@@ -1,9 +1,9 @@
 'use client';
-import Header from "@/components/header";
-import LearnResource from "@/components/learn/resource";
-import { getSubject, Subject } from "@/lib/curriculum";
-import React, { useEffect } from "react";
-import LearnLesson from "./lesson";
+import Header from '@/components/header';
+import LearnResource from '@/components/learn/resource';
+import { getSubject, Subject } from '@/lib/curriculum';
+import React, { useEffect } from 'react';
+import LearnLesson from './lesson';
 
 export default function SubjectPage({ params }: { params: Promise<{ subjectId: string }> }) {
     const { subjectId } = React.use(params);

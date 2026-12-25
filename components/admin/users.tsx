@@ -1,7 +1,7 @@
-import { dbManager } from "@/lib/firebase";
-import { useEffect, useState } from "react";
-import AdminUser from "./user";
-import { saveUser, User } from "@/lib/user";
+import { dbManager } from '@/lib/firebase';
+import { useEffect, useState } from 'react';
+import AdminUser from './user';
+import { saveUser, User } from '@/lib/user';
 
 export default function UsersTable({ searchTerms }: { searchTerms: string[] }) {
     const [users, setUsers] = useState<User[]>([]);
@@ -20,9 +20,9 @@ export default function UsersTable({ searchTerms }: { searchTerms: string[] }) {
             {users.filter(user => {
                 if (searchTerms.length === 0) return true;
                 return searchTerms.some(term => 
-                    user.displayName.toLowerCase().includes(term) ||
-                    user.email.toLowerCase().includes(term) ||
-                    user.roles.some(role => role.toLowerCase().includes(term))
+                    user.displayName.toLowerCase().includes(term)
+                    || user.email.toLowerCase().includes(term)
+                    || user.roles.some(role => role.toLowerCase().includes(term))
                 );
             }).map(user => (
                 <AdminUser key={user.uid} user={user} onUserUpdated={async (updatedUser) => {
@@ -31,5 +31,5 @@ export default function UsersTable({ searchTerms }: { searchTerms: string[] }) {
                 }} />
             ))}
         </div>
-    )
+    );
 }

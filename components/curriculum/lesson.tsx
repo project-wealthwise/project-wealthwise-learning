@@ -90,7 +90,10 @@ export default function CurriculumLesson({
                         />
                     </div>
                     <div>
-                        <label htmlFor={`${lesson.id}-lesson-description`} className="edit-resource-label">Lesson Description</label>
+                        <label 
+                            htmlFor={`${lesson.id}-lesson-description`} 
+                            className="edit-resource-label"
+                        >Lesson Description</label>
                         <input
                             id={`${lesson.id}-lesson-description`}
                             className="pww-input lesson-description-input"

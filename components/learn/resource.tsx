@@ -1,9 +1,9 @@
-import { ResourceProps, ResourceType } from "@/lib/curriculum";
-import CurriculumVideoResource from "@/components/curriculum/resources/video";
-import CurriculumSlideshowResource  from "@/components/curriculum/resources/slideshow";
-import { JSX, useState } from "react";
-import { Modal } from "../modal";
-import { openModal } from "@/lib/modal";
+import { ResourceProps, ResourceType } from '@/lib/curriculum';
+import CurriculumVideoResource from '@/components/curriculum/resources/video';
+import CurriculumSlideshowResource  from '@/components/curriculum/resources/slideshow';
+import { JSX } from 'react';
+import { Modal } from '../modal';
+import { openModal } from '@/lib/modal';
 
 const resourceElements = {
     video: CurriculumVideoResource,
@@ -12,8 +12,8 @@ const resourceElements = {
 
 export default function LearnResource({ resource }: ResourceProps) {
     const resourceType = resource.type ?? 'video';
-    const ResourceEle = (resourceElements as Record<ResourceType, ({ resource }: ResourceProps) => JSX.Element>)
-            [resourceType] ?? 'div';
+    const _resourceEles = (resourceElements as Record<string, ({ resource }: ResourceProps) => JSX.Element>);
+    const ResourceEle = _resourceEles[resourceType] ?? 'div';
 
     const _modalId = `${resource.id}-resource-modal`;
     const viewModalId = `view-${_modalId}`;

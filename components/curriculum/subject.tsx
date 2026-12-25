@@ -173,7 +173,10 @@ export default function CurriculumSubject({
                                 defaultValue={subject?.description}
                             />
                         </div>
-                        <button type="submit" className="pww-button button-small button-green save-subject-button">Save Changes</button>
+                        <button 
+                            type="submit" 
+                            className="pww-button button-small button-green save-subject-button"
+                        >Save Changes</button>
                     </form>
                 </div>
             </Modal>

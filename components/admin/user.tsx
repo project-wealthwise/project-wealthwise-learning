@@ -6,7 +6,7 @@ import { User } from '@/lib/user';
 export type UserProps = {
     user: User,
     onUserUpdated: (updatedUser: User) => void
-}
+};
 
 export default function AdminUser({ user, onUserUpdated }: UserProps) {
     const pfp_size = 50;
@@ -31,7 +31,7 @@ export default function AdminUser({ user, onUserUpdated }: UserProps) {
                     <div key={i} className='admin-role-container'>
                         <p className='font-text admin-role-label'>{role}</p>
                         <button className='pww-button button-red button-small admin-role-remove-btn' onClick={() => {
-                            if (role == 'admin') {
+                            if (role === 'admin') {
                                 alert('Only owners can promote or demote admins.');
                                 return;
                             }
@@ -48,7 +48,7 @@ export default function AdminUser({ user, onUserUpdated }: UserProps) {
                 ))}
                 <button className='pww-button button-green button-small admin-role-add-btn' onClick={() => {
                     const newRole = prompt('Enter the new role:');
-                    if (newRole == 'admin') {
+                    if (newRole === 'admin') {
                         alert('Only owners can promote or demote admins.');
                         return;
                     }
@@ -78,7 +78,7 @@ export default function AdminUser({ user, onUserUpdated }: UserProps) {
             </div>
             <Modal modalId={`edit-user-${user.uid}`}>
                 <h2 className='font-title font-bold'>Edit User</h2>
-                <p className='font-text'>Here you can edit the user's information.</p>
+                <p className='font-text'>Here you can edit the user&apos;s information.</p>
                 <form className='admin-user-edit-form' onSubmit={(e) => {
                     e.preventDefault();
                     const formData = new FormData(e.currentTarget);
@@ -93,16 +93,31 @@ export default function AdminUser({ user, onUserUpdated }: UserProps) {
                 }}>
                     <div>
                         <label className='font-text'>Display Name</label>
-                        <input className='pww-input' type='text' name='displayName' defaultValue={user.displayName} required />
+                        <input 
+                            className='pww-input' 
+                            type='text' 
+                            name='displayName' 
+                            defaultValue={user.displayName} 
+                            required 
+                        />
                     </div>
                     <div>
                         <label className='font-text'>Email&nbsp;&nbsp;&nbsp;&nbsp;{/* This is very cursed but prevents label being on the same line */}</label>
-                        <input className='pww-input' type='email' name='email' defaultValue={user.email} required />
+                        <input 
+                            className='pww-input' 
+                            type='email' 
+                            name='email' 
+                            defaultValue={user.email} 
+                            required 
+                        />
                     </div>
                     <div></div>
-                    <button type='submit' className='pww-button button-green button-small admin-user-edit-submit font-text'>Save Changes</button>
+                    <button 
+                        type='submit' 
+                        className='pww-button button-green button-small admin-user-edit-submit font-text'
+                    >Save Changes</button>
                 </form>
             </Modal>
         </div>
-    )
+    );
 }

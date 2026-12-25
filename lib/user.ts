@@ -1,4 +1,4 @@
-import { dbManager } from "./firebase"
+import { dbManager } from './firebase';
 
 export type User = {
     displayName: string,
@@ -7,14 +7,14 @@ export type User = {
     roles: string[],
     uid: string,
     enrolled?: string[]
-}
+};
 
 export const nullUser: User = {
     displayName: 'null',
     email: 'null',
     roles: [],
     uid: 'null'
-}
+};
 
 export async function saveUser(user: User) {
     await dbManager.setDoc(['users', user.uid], user);
