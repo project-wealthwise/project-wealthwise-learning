@@ -52,3 +52,37 @@
     font-size: 1.1rem;
     font-weight: bold;
 }
+
+.subject-page-container {
+    margin: 20px;
+}
+
+.learn-title {
+    font-size: 1.7rem;
+}
+
+.learn-resource-card {
+    border: 1px solid var(--foreground);
+    width: fit-content;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: color-mix(in srgb, var(--background-blue), transparent 40%);
+}
+
+.view-resource-button {
+    width: 100%;
+}
+
+.learn-lessons-container {
+    display: flex;
+    gap: 10px;
+}
+
+.learn-lesson-card {
+    border: 1px solid var(--foreground);
+    width: fit-content;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: color-mix(in srgb, var(--background-blue), transparent 40%);
+    width: 20vw;
+}

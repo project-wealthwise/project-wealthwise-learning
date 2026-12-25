@@ -10,7 +10,7 @@ export const resourceTypeNames = {
     slideshow: 'Slideshow'
 };
 
-type ResourceType = typeof resourceTypes;
+type ResourceType = 'video' | 'slideshow';
 
 /**
  * Type for curriculum resources
@@ -107,7 +107,8 @@ export async function getSubject(subjectId: string): Promise<Subject | undefined
     
     const subjectLesssons = await getLessons(subjectId);
     const data = subjectDoc.data as Omit<Subject, 'lessons' | 'id'>;
-    data.resources = data.resources.map((r: Resource) => ({...r, ref: ['subjects', subjectId]}));
+    console.log(data);
+    data.resources = (data.resources ?? []).map((r: Resource) => ({...r, ref: ['subjects', subjectId]}));
     const subjectData = { ...data, lessons: subjectLesssons, id: subjectId } as Subject;
     return subjectData;
 }
